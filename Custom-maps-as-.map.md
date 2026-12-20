@@ -140,9 +140,9 @@ Named after the game's own nodes, so they turn into the same things the develope
 | `bandit_spawnpoint` | `bandit_spawnpoints/spawnpoint_N` | Place 4–8. Face them with `angle`. |
 | `police_spawnpoint` | `police_spawnpoints/spawnpoint_N` | Place 4–8. If one team has none, the other team's are used for both. |
 | `random_spawnpoint` | `random_spawnpoints/...` | For modes without teams. If there are none, all team spawnpoints are used. |
-| `hostage_spawnpoint` | `Level.hostage_spawnpoint` | Several = a random one every round. |
-| `duffel_spawnpoint` | `Level.duffel_spawnpoint` | Several = a random one every round. |
-| `wallet_spawnpoint` | `Level.wallet_spawnpoint` | First one used. |
+| `hostage_spawnpoint` | `Level.hostage_spawnpoint` | Place on the floor; raised 0.25 m like the built-in levels. Several = a random one every round. |
+| `duffel_spawnpoint` | `Level.duffel_spawnpoint` | Place on the floor; raised 0.25 m. Several = a random one every round. |
+| `wallet_spawnpoint` | `Level.wallet_spawnpoint` | Place on the floor; raised 0.25 m. First one used. |
 | `hostage_depot` | `hostage_depot.tscn` | First one used. |
 | `duffel_depot` | `duffel_depot.tscn` | First one used. |
 | `capture_point` | `capture_point.tscn` (VIP phones) | `use_as_spawn` 1/0. VIP is offered only with **6+ phones, 2+ usable as spawns**. |
