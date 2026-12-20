@@ -224,7 +224,6 @@ Every key is optional. Keys with the same name as the game's own level settings 
 {
 	"name": "My Map",
 	"description": "Shown in the lobby.",
-	"download": "Where to get this map. Shown to players who don't have it.",
 	"thumbnail": "my_map.png",
 
 	"date": "12/08/1996",
@@ -257,7 +256,6 @@ Every key is optional. Keys with the same name as the game's own level settings 
 |---|---|
 | `name` | Name in the map list (max 48 characters). Default: the folder name. |
 | `description` | Lobby description. |
-| `download` | Shown to players who are missing the map. |
 | `thumbnail` | Picture file in the map's folder. Default: `thumbnail.png`, else the first picture in the folder. |
 | `date`, `date_verbose` | The in-game date (the game's `Level.date` / `Level.date_verbose`). |
 | `starting_time` | In-game clock at the start, in seconds (the game's `Level.starting_time`). 51790 ≈ 14:23. |
