@@ -1,0 +1,2 @@
+[Introduction](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Introduction) <br>
+[Making a .map](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) <br>[Making a .pck](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.pck) <br>[Uploading a map](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Uploading-a-map) <br>
