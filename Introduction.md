@@ -1,12 +1,12 @@
 # How the TrenchBroom kit works
-
-[.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) explains how to use the kit. This document explains what each part does and how a
-map gets from TrenchBroom into the game, for anyone maintaining the kit or debugging a map.
----
-The intention is all maps made with the methods described should be compatible with this [map loader mod](https://www.nexusmods.com/standardprocedures/mods/48)
 ---
 
 ## 1. The idea
+
+All maps made with the methods described should be compatible with this [map loader mod](https://www.nexusmods.com/standardprocedures/mods/48)
+
+[.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) explains how to use the kit. This document explains what each part does and how a
+map gets from TrenchBroom into the game, for anyone maintaining the kit or debugging a map.
 
 The game's developers make their levels with **TrenchBroom** and **func_godot**:
 
