@@ -1,6 +1,6 @@
 # How the TrenchBroom kit works
 
-`[[Custom maps as .map]]` explains how to use the kit. This document explains what each part does and how a
+[.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) explains how to use the kit. This document explains what each part does and how a
 map gets from TrenchBroom into the game, for anyone maintaining the kit or debugging a map.
 
 ---
@@ -18,7 +18,7 @@ The game's developers make their levels with **TrenchBroom** and **func_godot**:
 The kit reproduces step 1 exactly, with the developers' own profile. For `.map` maps, the Custom Map
 Loader does steps 2 and 3 automatically when the level loads: step 2 with the same func_godot code and
 settings, step 3 from marker entities placed in TrenchBroom. For `.pck` maps, the map maker does steps
-2 and 3 in Godot themselves (`PCK_MAP_GUIDE`).
+2 and 3 in Godot themselves [.pck guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.pck).
 
 The kit ships **no game assets**. TrenchBroom reads textures and models from the map maker's own
 decompiled copy of the game.
@@ -95,7 +95,7 @@ Base classes: `Facing` (an `angle` key, so TrenchBroom draws a direction arrow) 
 "pitch yaw roll" key).
 
 These markers only mean something to the Custom Map Loader's builder. In a `.pck` map built in Godot,
-place the game's real scenes instead (see `PCK_MAP_GUIDE`).
+place the game's real scenes instead [.pck guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.pck).
 
 ### initial_valve.map
 
@@ -172,4 +172,4 @@ doesn't know does nothing in game, and vice versa.
 | Lighting | Sun, fog and `light` markers | Anything Godot can do |
 | Size | Tiny (the `.map` text) | Larger (your own content) |
 | Safety | Data only | Can contain scripts; only install from people you trust |
-| Guide | `MAPPING_GUIDE` | `PCK_MAP_GUIDE` |
+| Guide | [.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) | [.pck guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.pck) |
