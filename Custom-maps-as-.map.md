@@ -58,6 +58,10 @@ textures and props match the game.
 New maps start with `"_tb_mod" "map_prod"` already set. If textures or prop models don't show up in an
 older map, open the **Map Inspector > Mods** and enable `map_prod`.
 
+If you've set it up correctly your initial map should look something like this and in the entity list you should see the spawning options
+
+<img width="800" height="400" alt="Screenshot 2026-12-20 230144" src="https://github.com/user-attachments/assets/f1b3d898-20f2-4067-87d4-d5bea3ef52c1" />
+
 ### Regenerating the profile yourself (optional)
 
 `GameConfig.cfg` and `StandardProcedures.fgd` are exported straight from the game's own func_godot
