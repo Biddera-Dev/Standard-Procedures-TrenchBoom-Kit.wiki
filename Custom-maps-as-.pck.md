@@ -132,7 +132,7 @@ All of these are the game's own scenes from `res://levels/mechanics/`:
 | Team spawns | Move the 8 `spawnpoint_N` nodes in `bandit_spawnpoints` and `police_spawnpoints`. Players face the spawnpoint's +Z (blue arrow). |
 | Spawns without teams | Move the `random_spawnpointN` nodes in `random_spawnpoints`. |
 | Waiting room | Move the `waiting_room_spawnpoints` to where waiting players should stand. |
-| Hostage / duffel / wallet spawn | Add `Marker3D` nodes under `map` named `hostage_spawnpoint`, `duffel_spawnpoint`, `wallet_spawnpoint`, then assign them to the root's **Hostage Spawnpoint**, **Duffel Spawnpoint**, **Wallet Spawnpoint**. |
+| Hostage / duffel / wallet spawn | Add `Marker3D` nodes under `map` named `hostage_spawnpoint`, `duffel_spawnpoint`, `wallet_spawnpoint`, then assign them to the root's **Hostage Spawnpoint**, **Duffel Spawnpoint**, **Wallet Spawnpoint**. Put them about 0.25 m above the floor, like the built-in levels: the game spawns the duffel bag and wallet, and teleports the hostage, exactly there. |
 | Drop-offs | Instance `hostage_depot.tscn` and `duffel_depot.tscn`, assign them to **Hostage Depot** / **Duffel Depot**. |
 | VIP phones | Instance `capture_point.tscn` (set **Use As Spawn**) and add each to the root's **Vip Capture Points**. VIP needs 6+, 2+ usable as spawns. |
 | Security cameras | Instance `security_camera.tscn` under `security_cameras`, named like the game's (`office_1`, `street_2`...). |
