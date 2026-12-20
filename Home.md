@@ -1,6 +1,6 @@
 # How the TrenchBroom kit works
 
-`MAPPING_GUIDE` explains how to use the kit. This document explains what each part does and how a
+`[[]]` explains how to use the kit. This document explains what each part does and how a
 map gets from TrenchBroom into the game, for anyone maintaining the kit or debugging a map.
 
 ---
