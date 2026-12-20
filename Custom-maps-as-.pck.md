@@ -24,11 +24,11 @@ Your map will be the same, in its own folder.
 
 ## 1. Before you start
 
-- **The decompiled project** from `MAPPING_GUIDE.md` section 2a (GDRE Tools, Full Recovery).
+- **The decompiled project** from [.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) section 2a (GDRE Tools, Full Recovery).
 - **The Godot editor, the same version as the game.** GDRE Tools shows the game's engine version when it
   recovers the project but for now 4.7 seems to work best
 - **Export templates** for that Godot version (Editor > Manage Export Templates), needed to export.
-- **The TrenchBroom kit**, set up as in `MAPPING_GUIDE.md`.
+- **The TrenchBroom kit**, set up as in [.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) .
 
 Open the recovered project in Godot. The func_godot plugin is already enabled in it.
 
@@ -64,7 +64,7 @@ You'll export that folder too.
 
 ## 3. Draw the geometry in TrenchBroom
 
-Work as in `MAPPING_GUIDE.md`: the game's textures, the game's props (`StandardProcedures.fgd`) and
+Work as in [.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) : the game's textures, the game's props (`StandardProcedures.fgd`) and
 brush entities (`func_detail`, `func_glass`, `func_setup_barrier`...). Save to
 `<project>\levels\maps\<map_name>\<map_name>.map`.
 
