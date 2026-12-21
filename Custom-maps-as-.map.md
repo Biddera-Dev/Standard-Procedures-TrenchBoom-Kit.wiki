@@ -190,6 +190,20 @@ Place them slightly above the surface (the box is 16 units tall, so its centre s
 physics objects, so they drop onto the surface when spawned. Mission items (wallet, duffel bag, VIP
 phone...) aren't in the list, because the game modes spawn those themselves.
 
+**Doors** (`door`):
+
+The game's own physics doors, the same ones Firm, Sprawl and Street use. Players push or pull them
+open, they swing both ways, they can be shot apart, and they reset every round.
+
+| Key | Meaning |
+|---|---|
+| `door_type` | Which door: `firm_door_1` (default), `street_door_1`, `street_apartment_door_1` or `sprawl_door_1`. |
+| `angle` | Rotation. Turn it 180° to put the hinge on the other side. |
+
+In TrenchBroom it shows as its frame (`firm_doorframe_1`), which the door comes with. Cut a doorway
+**64 units wide and 140 tall** and place the entity on the floor in the middle of it. Leave about
+54 units clear on each side so it can swing. The fake door props in the game's own list can't be opened.
+
 **Brush entities:**
 
 | Entity | What it does |
@@ -208,6 +222,8 @@ converting such maps.
 - Spawnpoints and objectives: set `angle`. Players face the way the arrow points in TrenchBroom.
 - Cameras: set `angles` to "pitch yaw roll".
 - `object_spawn`: either `angle`, or `angles` for a tilted object (`angles` wins if both are set).
+- `door`: set `angle` so the frame lines up with the wall.
+
 
 ## 6. Game modes
 
