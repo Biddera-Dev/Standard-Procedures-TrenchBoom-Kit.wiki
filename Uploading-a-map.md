@@ -113,7 +113,7 @@ The loader's package is https://thunderstore.io/c/standard-procedures/p/SDMapLoa
 - `name` may only contain letters, numbers and underscores (no spaces). `version_number` must be `Major.Minor.Patch`.
 - `description` is limited to 250 characters.
 
-A Thunderstore upload is a zip that needs `manifest.json`, `README.md` and a 256×256 `icon.png` at its root, next to your map folder:
+A Thunderstore upload is a zip that needs `manifest.json`, `README.md` and a 64x64 `icon.png` at its root, next to your map folder:
 
 ```
 MyMap_1.0.0.zip
