@@ -90,6 +90,7 @@ entities for them. This file adds them as **markers**, named after the game's ow
 | Objectives | `hostage_spawnpoint`, `duffel_spawnpoint`, `wallet_spawnpoint`, `hostage_depot`, `duffel_depot`, `capture_point` |
 | Cameras | `level_camera`, `security_camera` |
 | Lights and sound | `light`, `ambient_sound` |
+| Doors| `door` |
 | Brush | `func_tdm_barrier` |
 
 Base classes: `Facing` (an `angle` key, so TrenchBroom draws a direction arrow) and `Aim` (an `angles`
