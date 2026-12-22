@@ -117,9 +117,10 @@ brushes made of planes. Each face names its texture as `<group>/<name>`.
 
 When the loader builds the map (`map_level_builder.gd`, via a `FuncGodotMap` node):
 
-1. **Parsing:** each entity's `classname` is looked up in the entity definitions. These are the game's
-   (from `StandardProcedures_settings.tres`), plus the loader's markers, added at runtime under both the
-   new names and the old `sp_*` names.
+1. **Checking and parsing:** at startup, the loader converts maps made with other tools to the kit's
+   entity names, leaves out anything invalid, and writes a clean copy, which is what gets built. Each
+   entity's `classname` is then looked up in the entity definitions: the game's (from
+   `StandardProcedures_settings.tres`) plus the loader's markers.
 2. **Textures:** a face's `<group>/<name>` becomes `res://map_prod/textures/<group>/<name>`. func_godot
    uses the game's material `<name>.tres` if there is one (most textures have one), otherwise it makes a
    material from `<name>.png`.
@@ -174,4 +175,5 @@ doesn't know does nothing in game, and vice versa.
 | Lighting | Sun, fog and `light` markers | Anything Godot can do |
 | Size | Tiny (the `.map` text) | Larger (your own content) |
 | Safety | Data only | Can contain scripts; only install from people you trust |
+| Multiplayer | Guests can download it from the host in the lobby | Every player has to install it themselves |
 | Guide | [.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) | [.pck guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.pck) |
