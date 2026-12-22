@@ -50,7 +50,7 @@ Standard Procedures/
 - **Keep everything at the top level of your map folder.** The loader doesn't search subfolders, and it only looks one folder deep inside `CustomMaps`. That means `CustomMaps/MyMap/MyMap.map` works, but `CustomMaps/MyMap/MyMap/MyMap.map` doesn't.
 - **Only include files your map needs.** Leave out TrenchBroom autosaves (`autosave/`), `.bak` files, extra pictures (the loader may pick one as the thumbnail), and source files.
 - **Don't include game files.** `.map` maps already use the game's own textures and models. For `.pck` maps, check that your pack isn't bundling copies of game files (see the PCK guide's export filters).
-- **Thumbnails** are picked in this order: the file named in `map.json` `"thumbnail"`, then `thumbnail.png`, then the first picture in the folder alphabetically. Name yours `thumbnail.png` to be safe.
+- **Thumbnails** are picked in this order: the file named in `map.json` `"thumbnail"`, then `thumbnail.png`, then the first picture in the folder alphabetically. Name yours `thumbnail.png` to be safe. Use `.png` or `.jpg`: `.webp` works for you, but isn't sent to players who download your map in a lobby.
 
 ### Packaging the archive
 
@@ -104,7 +104,7 @@ The loader's package is https://thunderstore.io/c/standard-procedures/p/SDMapLoa
     "website_url": "",
     "description": "A custom map for Standard Procedures.",
     "dependencies": [
-        "SDMapLoader-CustomMapLoader-2.0.0"
+        "SDMapLoader-CustomMapLoader-2.2.0"
     ]
 }
 ```
@@ -131,6 +131,22 @@ The map folder sits inside `CustomMaps/`, the same way the loader's own package 
 
 Thunderstore and mod managers then show the loader as a dependency and install it automatically with your map. Mention it in your `README.md` too, for people installing by hand.
 
+
+## Sharing in lobbies
+
+From loader version 2.2.0, players can get a `.map` map straight from the host. When the host selects a map a guest doesn't have, the guest is asked whether to download it. The `.map`, `map.json` and thumbnail are sent.
+
+- **Only the selected map is shared.** Guests can't see or download the host's other maps.
+- **`.pck` maps are never sent**, because they can contain scripts. Players have to install those themselves.
+- **Anyone hosting your `.map` can pass it on this way.** To stop the loader sending it, add this to its `map.json`:
+
+```json
+"private": true
+```
+
+This only stops the loader. It can't stop people sharing the files themselves, or removing the line.
+
+
 ## Install instructions to copy into your mod page
 
 ```
@@ -142,11 +158,15 @@ Thunderstore and mod managers then show the loader as a dependency and install i
    CustomMaps/MyMap/MyMap.map (or MyMap.pck).
 3. Launch the game. The map appears at the end of the level list.
 
-Multiplayer: everyone in the lobby needs the map installed. Players without it
-see a "missing map" placeholder in the list.
+Multiplayer: everyone in the lobby needs the Custom Map Loader and this map.
+If it's a .map map, players without it can download it from the host in the
+lobby. If it's a .pck map, everyone has to install it themselves.
+
 ```
 
 ## Updating your map
 
 - Keep the **same folder name** between versions so players' updates replace the old folder cleanly. Tell players to delete the old folder first, so leftover files (like an old thumbnail) don't hang around.
-- Any change to the `.map` or `.pck` file changes the map's fingerprint. Players in a lobby need **the same version** as the host, or the map shows as missing for them.
+- Any change to the `.map` or `.pck` file changes the map's fingerprint, so players need **the same version** as the host. With a `.map`, anyone on another version is offered the host's version in the lobby. With a `.pck`, they have to update it themselves.
+- Players who downloaded an older version in a lobby may see both versions in their list for a while. Changing `"name"` in `map.json` (for example "My Map v2") makes them easy to tell apart.
+
