@@ -25,8 +25,7 @@ Your map will be the same, in its own folder.
 ## 1. Before you start
 
 - **The decompiled project** from [.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) section 2a (GDRE Tools, Full Recovery).
-- **The Godot editor, the same version as the game.** GDRE Tools shows the game's engine version when it
-  recovers the project but for now 4.7 seems to work best
+- **The Godot editor, the same version as the game.** As of game version 1.0.6 that's **Godot 4.8**
 - **Export templates** for that Godot version (Editor > Manage Export Templates), needed to export.
 - **The TrenchBroom kit**, set up as in [.map guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.map) .
 
@@ -269,8 +268,9 @@ close to it.
 1. Put `<map_name>.pck` in `<game folder>\CustomMaps\`, either on its own or in a folder
    (`CustomMaps\<map_name>\<map_name>.pck`).
 2. Start the game. The log shows `Loaded pack: <map_name>.pck` and `Added '<Name>' [pck]`.
-3. **Multiplayer:** every player needs the exact same `.pck`. Its fingerprint is based on the file's
-   contents, so a re-export counts as a new version.
+3. **Multiplayer:** every player needs the exact same `.pck`, and has to install it themselves. The loader
+   never sends packs between players, because they can contain scripts; it only tells guests which one
+   they're missing. The fingerprint is based on the file's contents, so a re-export counts as a new version.
 
 ## 7. Troubleshooting
 
@@ -278,7 +278,7 @@ close to it.
 |---|---|
 | `No level references found in X.pck` | The `_REF.tres` wasn't exported. Tick it, or the whole folder. |
 | Map in the list but the level is empty / wrong | A path clash: a file at the same path already existed (log: "already exist in the game"), so yours was ignored. Rename your folder. |
-| `Failed to load pack` | Not a Godot pack, or exported with a different Godot version than the game. |
+| `Failed to load pack` | Not a Godot pack, or exported with a newer Godot version than the game uses. Packs made in 4.7 still load in 4.8. |
 | Warnings like `invalid UID ... using text path instead` | Harmless. Your new files' IDs aren't in the game's ID cache, so Godot falls back to their paths. |
 | Pack is huge | Game files were exported as dependencies; see 5.2. |
 | Players spawn in the wrong place / face the wrong way | Spawnpoints face their +Z; check `bandit_spawnpoints` / `police_spawnpoints`. |
