@@ -4,7 +4,7 @@ This guide covers how to package a map for upload to Nexus Mods, Thunderstore (o
 
 ## The short version
 
-- Upload **one folder named after your map**, containing only that map's files.
+- Upload **one folder named after your map**, containing only that map's files. This is so people always get the latest safe version of the loader.
 - **Don't include the Custom Map Loader** in your upload. List it as a requirement/dependency instead:
   - Nexus Mods: https://www.nexusmods.com/standardprocedures/mods/48
   - Thunderstore: https://thunderstore.io/c/standard-procedures/p/SDMapLoader/CustomMapLoader/
