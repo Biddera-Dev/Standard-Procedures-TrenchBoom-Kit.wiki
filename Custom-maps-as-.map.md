@@ -300,6 +300,9 @@ asked whether to download it from you. While a map is unfinished, you can add `"
 `map.json` so it's never sent. After editing a map, restart the game before hosting: guests get the
 version your game loaded at startup.
 
+Friends can only download the map in the main lobby, not between rounds, so wait until everyone has it
+before starting. The chat tells you who is still downloading.
+
 ## 9. Troubleshooting
 
 Check the game log: `%APPDATA%\Godot\app_userdata\Standard Procedures\logs\godot.log`.
@@ -349,5 +352,5 @@ nowhere near these limits.
 | `level_camera`, `hostage_depot`, `duffel_depot` | 16 each |
 | `map.json` | 64 KB |
 
-A map over the file size, entity or brush limits isn't listed, and the log says why. A `map.json` that's
-too big is ignored.
+A map over any of these limits isn't listed, and the log says why. There are two exceptions: a brush with
+too many faces is just left out, and a `map.json` that's too big is ignored.
