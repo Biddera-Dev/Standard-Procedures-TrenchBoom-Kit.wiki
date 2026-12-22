@@ -331,3 +331,23 @@ they look and play like the built-in maps. That also means:
 For any of those, build the map in TrenchBroom as usual, then finish it in Godot (in your decompiled
 project) with your own content, and export it as a `.pck` map; see the
 [.pck guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.pck).
+
+## 11. Limits
+
+The loader checks every `.map` before listing it, because maps can come from strangers. Normal maps are
+nowhere near these limits.
+
+| What | Limit |
+|---|---|
+| File size | 64 MB (32 MB to be downloadable in a lobby, by default) |
+| Entities / brushes | 20,000 each |
+| Faces per brush | 128 (a brush with more is left out) |
+| `light`, `object_spawn`, `door` | 256 each |
+| `bandit_spawnpoint`, `police_spawnpoint`, `random_spawnpoint`, `capture_point` | 256 each |
+| `security_camera`, `ambient_sound` | 64 each |
+| `hostage_spawnpoint`, `duffel_spawnpoint`, `wallet_spawnpoint` | 64 each |
+| `level_camera`, `hostage_depot`, `duffel_depot` | 16 each |
+| `map.json` | 64 KB |
+
+A map over the file size, entity or brush limits isn't listed, and the log says why. A `map.json` that's
+too big is ignored.
