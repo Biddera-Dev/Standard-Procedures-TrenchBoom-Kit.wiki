@@ -4,8 +4,8 @@ This guide covers how to package a map for upload to Nexus Mods, Thunderstore (o
 
 ## The short version
 
-- Upload **one folder named after your map**, containing only that map's files. This is so people always get the latest safe version of the loader.
-- **Don't include the Custom Map Loader** in your upload. List it as a requirement/dependency instead:
+- Upload **one folder named after your map**, containing only that map's files.
+- **Don't include the Custom Map Loader** in your upload, so people always get the latest safe version of it. List it as a requirement/dependency instead:
   - Nexus Mods: https://www.nexusmods.com/standardprocedures/mods/48
   - Thunderstore: https://thunderstore.io/c/standard-procedures/p/SDMapLoader/CustomMapLoader/
 
@@ -35,7 +35,7 @@ Once installed, the player's game folder looks like this:
 
 ```
 Standard Procedures/
-├── Standard Procedures.exe
+├── Standard_Procedures.exe
 ├── override.cfg            ← from the Custom Map Loader
 ├── mods/                   ← from the Custom Map Loader
 └── CustomMaps/
@@ -136,6 +136,7 @@ Thunderstore and mod managers then show the loader as a dependency and install i
 
 From loader version 2.2.0, players can get a `.map` map straight from the host. When the host selects a map a guest doesn't have, the guest is asked whether to download it. The `.map`, `map.json` and thumbnail are sent.
 
+- **Downloads only happen in the main lobby**, not during a match or between rounds. Someone who joins mid-match without the map is sent back to the menu, and can download it by rejoining once the host is back in the main lobby.
 - **Only the selected map is shared.** Guests can't see or download the host's other maps.
 - **`.pck` maps are never sent**, because they can contain scripts. Players have to install those themselves.
 - **Anyone hosting your `.map` can pass it on this way.** To stop the loader sending it, add this to its `map.json`:
