@@ -212,10 +212,9 @@ In TrenchBroom it shows as its frame (`firm_doorframe_1`), which the door comes 
 
 That's the whole list: `.map` maps only use the game's own resources. Use the game's textures and props, or make a `.pck` map for custom content.
 
-Maps made for the older SP Map Loader use `sp_bandit_spawn`, `sp_light` and so on. Those names still
-load, but use the names above for new maps. Its effect entities (`sp_water`, `sp_waterfall`,
-`sp_paint`, `sp_text`, `sp_mist`, `sp_rain`) are **not** supported; see `CONVERSION_PROMPTS.md` for
-converting such maps.
+Maps made with **SP Map Loader 1.0.0** (`sp_bandit_spawn`, `sp_light`...) and **SP Editor** are converted
+automatically when the game starts, but use the names above for new maps. SP Map Loader's effect entities
+(`sp_water`, `sp_waterfall`, `sp_paint`, `sp_text`, `sp_mist`, `sp_rain`) are **not** supported.
 
 ### Facing
 
@@ -275,7 +274,8 @@ Every key is optional. Keys with the same name as the game's own level settings 
 | Key | Meaning |
 |---|---|
 | `name` | Name in the map list (max 48 characters). Default: the folder name. |
-| `description` | Lobby description. |
+| `description` | Lobby description (max 512 characters). The lobby shows up to five lines of it. |
+| `private` | `true` stops the loader sending this map to other players in a lobby. Default: `false`. |
 | `thumbnail` | Picture file in the map's folder. Default: `thumbnail.png`, else the first picture in the folder. |
 | `date`, `date_verbose` | The in-game date (the game's `Level.date` / `Level.date_verbose`). |
 | `starting_time` | In-game clock at the start, in seconds (the game's `Level.starting_time`). 51790 ≈ 14:23. |
@@ -295,6 +295,11 @@ Colours can be `"#rrggbb"` or `"r g b"` (0–255).
 
 Building happens every time the level loads, so very large maps take longer to load than built-in ones.
 
+To play with friends, host a lobby and select the map. Anyone with the loader who doesn't have it is
+asked whether to download it from you. While a map is unfinished, you can add `"private": true` to its
+`map.json` so it's never sent. After editing a map, restart the game before hosting: guests get the
+version your game loaded at startup.
+
 ## 9. Troubleshooting
 
 Check the game log: `%APPDATA%\Godot\app_userdata\Standard Procedures\logs\godot.log`.
@@ -308,6 +313,9 @@ map took to build.
 | Props show as boxes in TrenchBroom | The project is missing `map_prod\entities\props\*.glb`; re-run GDRE Tools with Full Recovery. |
 | Players spawn in the middle of the map | No team spawnpoints were found. |
 | Hostage or VIP missing from the mode list | See section 6; the log lists what's missing. |
+| Log says `Skipped <map>: too many ...` or `larger than 64 MB` | The map is over a limit; see section 11. |
+| Log says `made safe (... dropped)` | Some brushes or entities were invalid and were left out, or an unsafe texture name was replaced. Check for broken brushes in TrenchBroom. |
+| Friends aren't offered the map | They need loader 2.2.0 or newer with downloads turned on, and the map can't be `private` or larger than 32 MB (the default limit). |
 
 ## 10. What .map maps can't do
 
@@ -321,4 +329,5 @@ they look and play like the built-in maps. That also means:
 - No custom textures, models, sounds, shaders or effects.
 
 For any of those, build the map in TrenchBroom as usual, then finish it in Godot (in your decompiled
-project) with your own content, and export it as a `.pck` map; see `PCK_MAP_GUIDE.md`.
+project) with your own content, and export it as a `.pck` map; see the
+[.pck guide](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Custom-maps-as-.pck).
