@@ -27,7 +27,7 @@ MyMap/
 ```
 MyMap/
 ├── MyMap.pck        (required) the exported pack (a .zip pack also works)
-├── map.json         (optional) name, description, thumbnail, level_reference
+├── map.json         (optional) name, description, thumbnail, level_reference, download_url
 └── thumbnail.png    (optional) overrides the thumbnail inside the pack
 ```
 
@@ -104,7 +104,7 @@ The loader's package is https://thunderstore.io/c/standard-procedures/p/SDMapLoa
     "website_url": "",
     "description": "A custom map for Standard Procedures.",
     "dependencies": [
-        "SDMapLoader-CustomMapLoader-2.2.0"
+        "SDMapLoader-CustomMapLoader-2.2.2"
     ]
 }
 ```
@@ -131,6 +131,38 @@ The map folder sits inside `CustomMaps/`, the same way the loader's own package 
 
 Thunderstore and mod managers then show the loader as a dependency and install it automatically with your map. Mention it in your `README.md` too, for people installing by hand.
 
+### Adding a download link to a `.pck` map
+
+`.pck` maps are never sent between players, but from loader version 2.2.2 you can show players where to get yours. Add your map's page to its `map.json`:
+
+```json
+{
+    "name": "My Map",
+    "download_url": "https://www.nexusmods.com/standardprocedures/mods/123"
+}
+```
+
+When the host picks your map, anyone who doesn't have it gets a popup with the link. It opens in their browser if they click it. The loader never downloads anything from it.
+
+- **Link to your mod page**, not straight to a file. The popup warns players that nobody has checked the link and shows the site's name, so a site they know helps.
+- **It must be a normal `https://` link** of up to 300 characters. Links with IP addresses, logins, spaces or non-English letters are ignored, and the loader's log says so.
+- **The `.pck` must be in its own folder** with the `map.json`. A `.pck` placed directly in `CustomMaps` can't have a link.
+- **The host and the player both need loader 2.2.2 or newer.** Otherwise, the player is only told that they need to install the map.
+- **`.map` maps don't need this**, because players can get them from the host.
+
+**Players:** the link comes from the host's files, and anyone can edit those. Only open it if you trust the host and know the site. A `.pck` can run any code on your computer.
+
+### What the host sees in the map list
+
+From loader version 2.2.2, each custom map says whether other players can get it:
+
+| Label | Meaning |
+|---|---|
+| `Can be sent to players` | A `.map` that players can download from the host in the lobby |
+| `Players must install it` | A `.pck`, a private `.map`, or a `.map` over the host's size limit |
+| `Everyone needs the same mod` (yellow) | Added by another mod instead of through `CustomMaps`, so the loader can't check who has it |
+
+If your map shows up in yellow, put it in `CustomMaps` instead of adding it to the game's map list with your own mod. Yellow maps only work online if everyone has the same map mods, and players may otherwise load the wrong map or get stuck loading.
 
 ## Sharing in lobbies
 
@@ -138,7 +170,7 @@ From loader version 2.2.0, players can get a `.map` map straight from the host. 
 
 - **Downloads only happen in the main lobby**, not during a match or between rounds. Someone who joins mid-match without the map is sent back to the menu, and can download it by rejoining once the host is back in the main lobby.
 - **Only the selected map is shared.** Guests can't see or download the host's other maps.
-- **`.pck` maps are never sent**, because they can contain scripts. Players have to install those themselves.
+- **`.pck` maps are never sent**, because they can contain scripts. Players have to install those themselves, but you can [show them a download link](#adding-a-download-link-to-a-pck-map).
 - **Anyone hosting your `.map` can pass it on this way.** To stop the loader sending it, add this to its `map.json`:
 
 ```json
@@ -161,7 +193,8 @@ This only stops the loader. It can't stop people sharing the files themselves, o
 
 Multiplayer: everyone in the lobby needs the Custom Map Loader and this map.
 If it's a .map map, players without it can download it from the host in the
-lobby. If it's a .pck map, everyone has to install it themselves.
+lobby. If it's a .pck map, everyone has to install it themselves. The lobby
+may show a download link for it.
 
 ```
 
